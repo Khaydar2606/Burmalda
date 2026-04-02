@@ -1,0 +1,546 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>Бурмалда | Денежная курица 🐔💸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'Montserrat', sans-serif;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+            flex-direction: column;
+        }
+
+        /* основной контейнер */
+        .burma-card {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 24px 20px 28px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,215,0,0.2);
+            border: 1px solid rgba(255, 200, 50, 0.3);
+            margin-bottom: 20px;
+        }
+
+        /* Dragon Money */
+        .dragon-text {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: linear-gradient(135deg, #F9E0A0, #D4AF37);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        /* Блок баланса */
+        .balance-container {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 8px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 0 10px rgba(255, 200, 0, 0.3);
+        }
+        .balance-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FFE5A3;
+        }
+        .balance-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-family: 'Roboto Mono', monospace;
+            letter-spacing: 1px;
+        }
+        .coin-icon {
+            font-size: 1.4rem;
+            filter: drop-shadow(0 1px 2px gold);
+        }
+
+        /* заголовок */
+        .main-title {
+            font-size: 3.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #000000;
+            text-shadow: 0 2px 8px rgba(255,215,0,0.4);
+            background: rgba(255, 215, 0, 0.2);
+            display: inline-block;
+            padding: 0.05em 0.3em;
+            border-radius: 60px;
+            margin-bottom: 12px;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        /* описание */
+        .description {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #FFE6B3;
+            margin: 8px 0 20px;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+
+        /* Кнопка */
+        .burma-btn {
+            background: linear-gradient(105deg, #FFD966, #FFB347);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: inherit;
+            color: #000000;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #7A3B0E;
+            transition: 0.05s linear;
+            margin: 8px 0 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .burma-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #7A3B0E;
+        }
+
+        /* КУРИЦА ПО ЦЕНТРУ */
+        .chicken-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 12px 0 8px;
+            width: 100%;
+        }
+        .chicken-wrapper {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 80px;
+            padding: 10px 24px;
+            border: 1px solid #ffd966aa;
+            box-shadow: 0 0 12px rgba(255,200,0,0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+        .chicken-emoji {
+            font-size: 3rem;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+            transition: transform 0.1s ease;
+        }
+        .chicken-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 12px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+        /* эволюция */
+        .chicken-gold {
+            border-color: #FFD700;
+            box-shadow: 0 0 18px #FFD700;
+        }
+        .chicken-diamond {
+            border-color: #b9f2ff;
+            box-shadow: 0 0 22px #a0e7ff;
+        }
+        .chicken-rainbow {
+            border-color: #ff66cc;
+            box-shadow: 0 0 24px #ff66cc, 0 0 12px #ffcc00;
+            animation: rainbowPulse 1s infinite alternate;
+        }
+        @keyframes rainbowPulse {
+            0% { box-shadow: 0 0 12px #ff66cc; border-color: #ff99cc; }
+            100% { box-shadow: 0 0 28px #ffcc66, 0 0 15px #66ffcc; border-color: #ffdd77; }
+        }
+
+        .footer-note {
+            margin-top: 12px;
+            font-size: 0.65rem;
+            color: #aa9f7b;
+        }
+        .gold-line {
+            width: 60px;
+            height: 2px;
+            background: radial-gradient(circle, #F7C56E, transparent);
+            margin: 12px auto 6px;
+        }
+
+        /* Летающие деньги — оптимизировано для Android (используем transform, will-change) */
+        .money-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .flying-money {
+            position: absolute;
+            font-size: 1.8rem;
+            display: block;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+            animation: flyAway 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            pointer-events: none;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        @keyframes flyAway {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            20% {
+                transform: translate(var(--dx, 30px), var(--dy, -50px)) scale(1) rotate(12deg);
+            }
+            60% {
+                opacity: 0.9;
+                transform: translate(var(--dx2, 90px), var(--dy2, -140px)) scale(0.85) rotate(28deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx-end, 150px), var(--dy-end, -280px)) scale(0.3) rotate(60deg);
+            }
+        }
+        
+        @keyframes chickenShake {
+            0% { transform: translate(0,0); }
+            25% { transform: translate(3px, -2px) rotate(3deg); }
+            50% { transform: translate(-2px, 2px) rotate(-2deg); }
+            100% { transform: translate(0,0); }
+        }
+        .shake-chicken {
+            animation: chickenShake 0.25s ease-in-out 0s 2;
+        }
+
+        /* Адаптация для маленьких экранов */
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .burma-card { padding: 20px 16px 24px; border-radius: 40px; }
+            .main-title { font-size: 2.8rem; }
+            .description { font-size: 1rem; }
+            .burma-btn { font-size: 1.3rem; padding: 12px 22px; }
+            .balance-value { font-size: 1.5rem; }
+            .chicken-emoji { font-size: 2.5rem; }
+            .chicken-wrapper { padding: 6px 18px; gap: 8px; }
+            .chicken-label { font-size: 0.75rem; white-space: nowrap; }
+            .flying-money { font-size: 1.5rem; }
+        }
+
+        /* отключаем навязчивые долгие анимации для слабых устройств */
+        @media (prefers-reduced-motion: reduce) {
+            .flying-money { animation-duration: 0.5s !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="burma-card">
+    <div class="dragon-text">⚡ DRAGON MONEY ⚡</div>
+    
+    <div class="balance-container">
+        <span class="balance-label">💰 БАЛАНС</span>
+        <span class="balance-value" id="balanceAmount">0</span>
+        <span class="coin-icon">🪙</span>
+    </div>
+    
+    <h1 class="main-title">Бурмалда</h1>
+    <div class="description">
+        ✨ Вкусноть, приятность и сладость ✨
+    </div>
+    <button class="burma-btn" id="burmaldaBtn">💥 бурмалдить 💥</button>
+    <div class="gold-line"></div>
+    <div class="footer-note">
+        🐔 +100🪙 за клик | Каждые 1000🪙 — курица кудахчет!
+    </div>
+</div>
+
+<!-- КУРИЦА ПОСЕРЕДИНЕ -->
+<div class="chicken-center">
+    <div class="chicken-wrapper" id="chickenWrapper">
+        <span class="chicken-emoji" id="chickenEmoji">🐔</span>
+        <span class="chicken-label" id="chickenLabel">Обычная курица</span>
+    </div>
+</div>
+
+<div id="moneyContainer" class="money-canvas"></div>
+
+<script>
+    (function() {
+        // ----- Элементы -----
+        const btn = document.getElementById('burmaldaBtn');
+        const balanceSpan = document.getElementById('balanceAmount');
+        const chickenEmoji = document.getElementById('chickenEmoji');
+        const chickenLabel = document.getElementById('chickenLabel');
+        const chickenWrapper = document.getElementById('chickenWrapper');
+        const moneyContainer = document.getElementById('moneyContainer');
+        
+        // ----- Баланс и localStorage (оптимизировано)-----
+        let currentBalance = 0;
+        
+        function loadBalance() {
+            try {
+                const saved = localStorage.getItem('burmalda_balance');
+                if (saved !== null && !isNaN(parseInt(saved))) {
+                    currentBalance = parseInt(saved);
+                } else {
+                    currentBalance = 0;
+                }
+            } catch(e) { currentBalance = 0; }
+            updateBalanceUI();
+            updateChickenEvolution();
+        }
+        
+        function saveBalance() {
+            try {
+                localStorage.setItem('burmalda_balance', currentBalance);
+            } catch(e) {}
+        }
+        
+        function updateBalanceUI() {
+            balanceSpan.innerText = currentBalance;
+        }
+        
+        // ----- Звук курицы (оптимизирован для Android, короткий, с автовосстановлением контекста)-----
+        let audioCtx = null;
+        let audioAllowed = false;
+        
+        function initAudioContext() {
+            if (audioCtx) return audioCtx;
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                return audioCtx;
+            } catch(e) {
+                console.warn("Web Audio not supported");
+                return null;
+            }
+        }
+        
+        // Воспроизводим кудахтанье с помощью веб-аудио (легковесное)
+        function playCluckSound() {
+            if (!audioAllowed) return;
+            let ctx = audioCtx;
+            if (!ctx) {
+                ctx = initAudioContext();
+                if (!ctx) return;
+            }
+            // Возобновляем контекст если нужно (политика автозапуска)
+            if (ctx.state === 'suspended') {
+                ctx.resume().then(() => {
+                    actuallyPlayCluck(ctx);
+                }).catch(()=>{});
+            } else {
+                actuallyPlayCluck(ctx);
+            }
+        }
+        
+        function actuallyPlayCluck(ctx) {
+            try {
+                const now = ctx.currentTime;
+                const gainNode = ctx.createGain();
+                gainNode.gain.setValueAtTime(0.22, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+                gainNode.connect(ctx.destination);
+                
+                // Первый звук (бак)
+                const osc1 = ctx.createOscillator();
+                osc1.type = 'sawtooth';
+                osc1.frequency.setValueAtTime(390, now);
+                osc1.frequency.exponentialRampToValueAtTime(280, now + 0.12);
+                osc1.connect(gainNode);
+                osc1.start(now);
+                osc1.stop(now + 0.18);
+                
+                // Второй тон (кок)
+                const osc2 = ctx.createOscillator();
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(530, now + 0.05);
+                osc2.frequency.exponentialRampToValueAtTime(450, now + 0.18);
+                osc2.connect(gainNode);
+                osc2.start(now + 0.05);
+                osc2.stop(now + 0.22);
+                
+                // Короткий шум для кудахтанья (используем Buffer для экономии)
+                const bufferSize = 2048;
+                const noiseNode = ctx.createScriptProcessor(bufferSize, 1, 1);
+                noiseNode.onaudioprocess = function(e) {
+                    const output = e.outputBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        output[i] = (Math.random() * 2 - 1) * 0.12;
+                    }
+                };
+                const noiseGain = ctx.createGain();
+                noiseGain.gain.setValueAtTime(0.1, now + 0.1);
+                noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+                noiseNode.connect(noiseGain);
+                noiseGain.connect(ctx.destination);
+                noiseNode.start(now + 0.08);
+                noiseNode.stop(now + 0.45);
+                
+                // быстрый писк
+                const osc3 = ctx.createOscillator();
+                osc3.type = 'square';
+                osc3.frequency.setValueAtTime(320, now + 0.1);
+                osc3.frequency.exponentialRampToValueAtTime(240, now + 0.24);
+                const gain2 = ctx.createGain();
+                gain2.gain.setValueAtTime(0.15, now + 0.1);
+                gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+                osc3.connect(gain2);
+                gain2.connect(ctx.destination);
+                osc3.start(now + 0.1);
+                osc3.stop(now + 0.32);
+            } catch(e) { /* тихо */ }
+        }
+        
+        // Разрешаем звук после первого касания/клика
+        function enableAudio() {
+            if (audioAllowed) return;
+            const ctx = initAudioContext();
+            if (ctx && ctx.state === 'suspended') {
+                ctx.resume().then(() => {
+                    audioAllowed = true;
+                }).catch(()=>{});
+            } else {
+                audioAllowed = true;
+            }
+        }
+        
+        function cluckAndVibrate() {
+            if (audioAllowed) {
+                playCluckSound();
+            } else {
+                enableAudio();
+                setTimeout(() => playCluckSound(), 30);
+            }
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+        
+        // ----- Эволюция курицы -----
+        function getChickenStatus(balance) {
+            if (balance >= 10000) return 'rainbow';
+            if (balance >= 5000) return 'diamond';
+            if (balance >= 1000) return 'gold';
+            return 'normal';
+        }
+        
+        function updateChickenEvolution() {
+            const status = getChickenStatus(currentBalance);
+            chickenWrapper.classList.remove('chicken-gold', 'chicken-diamond', 'chicken-rainbow');
+            
+            if (status === 'gold') {
+                chickenEmoji.textContent = '🐔✨';
+                chickenLabel.textContent = 'ЗОЛОТАЯ КУРИЦА ✨';
+                chickenWrapper.classList.add('chicken-gold');
+            } 
+            else if (status === 'diamond') {
+                chickenEmoji.textContent = '🐔💎';
+                chickenLabel.textContent = 'АЛМАЗНАЯ КУРИЦА 💎';
+                chickenWrapper.classList.add('chicken-diamond');
+            } 
+            else if (status === 'rainbow') {
+                chickenEmoji.textContent = '🐔🌈✨';
+                chickenLabel.textContent = 'РАДУЖНАЯ КУРИЦА 🌈';
+                chickenWrapper.classList.add('chicken-rainbow');
+            } 
+            else {
+                chickenEmoji.textContent = '🐔';
+                chickenLabel.textContent = 'Обычная курица';
+            }
+            if (chickenWrapper) {
+                chickenWrapper.style.transform = 'scale(1.01)';
+                setTimeout(() => { if(chickenWrapper) chickenWrapper.style.transform = ''; }, 150);
+            }
+        }
+        
+        // ----- Добавление монет и проверка тысяч (каждые 1000 звук) -----
+        let lastMilestone = 0;
+        
+        function updateMilestoneTracking() {
+            lastMilestone = Math.floor(currentBalance / 1000);
+        }
+        
+        function addCoins(amount) {
+            const oldBalance = currentBalance;
+            const oldThousands = Math.floor(oldBalance / 1000);
+            currentBalance += amount;
+            updateBalanceUI();
+            saveBalance();
+            
+            const newThousands = Math.floor(currentBalance / 1000);
+            if (newThousands > oldThousands) {
+                for (let t = oldThousands + 1; t <= newThousands; t++) {
+                    cluckAndVibrate();
+                    showMilestoneMessage(t * 1000);
+                }
+                updateChickenEvolution();
+            } else {
+                const oldStatus = getChickenStatus(oldBalance);
+                const newStatus = getChickenStatus(currentBalance);
+                if (oldStatus !== newStatus) updateChickenEvolution();
+            }
+            
+            const balanceDiv = document.querySelector('.balance-container');
+            if (balanceDiv) {
+                balanceDiv.style.transform = 'scale(1.02)';
+                setTimeout(() => { if(balanceDiv) balanceDiv.style.transform = ''; }, 120);
+            }
+        }
+        
+        function showMilestoneMessage(milestone) {
+            const msgDiv = document.createElement('div');
+            msgDiv.textContent = `🎉 ${milestone}🪙! Курица кудахчет! 🐔🎉`;
+            msgDiv.style.cssText = `
+                position: fixed; bottom: 35%; left: 50%; transform: translateX(-50%);
+                background: rgba(0,0,0,0.9); color: #FFD966; padding: 10px 20px;
+                border-radius: 50px; font-weight: bold; font-size: 0.9rem;
+                z-index: 10001; backdrop-filter: blur(8px); border: 1px solid gold;
+                white-space: nowrap; pointer-events: none; font-family: inherit;
+            `;
+            document.body.appendChild(msgDiv
